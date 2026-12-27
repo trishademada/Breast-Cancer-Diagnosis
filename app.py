@@ -11,7 +11,7 @@ import warnings
 warnings.filterwarnings('ignore')
 
 app = Flask(__name__)
-app.secret_key = "abcdefgh123456789"
+app.secret_key = os.environ.get("FLASK_SECRET_KEY") or os.urandom(32)
 
 # Simple in-memory user store (demo purpose only)
 users = {}
